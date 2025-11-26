@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StyleSense Pro — Полный гайд по аксессуарам</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- CURSOR EFFECT -->
+    <div class="cursor"></div>
+    <div class="cursor-blur"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <i class="fas fa-crown"></i>
+            StyleSense
+        </a>
+        <ul class="nav-links">
+            <li><a href="#gallery">Галерея</a></li>
+            <li><a href="#videos">Видео</a></li>
+            <li><a href="#music">Музыка</a></li>
+            <li><a href="#accessories">Аксессуары</a></li>
+            <li><a href="#brands">Бренды</a></li>
+            <li><a href="#quiz">Тест</a></li>
+            <li><a href="shop.html">Магазин</a></li>
+        </ul>
+        <div class="nav-buttons">
+            <button class="btn-icon" id="musicToggle" title="Музыка">
+                <i class="fas fa-music"></i>
+            </button>
+            <button class="btn-icon" id="themeToggle" title="Тема">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="btn-icon" id="cartBtn" title="Корзина">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count">0</span>
+            </button>
+            <button class="btn-icon" id="loginBtn" title="Профиль">
+                <i class="fas fa-user"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION WITH BACKGROUND VIDEO -->
+    <section class="hero">
+        <div class="hero-video-bg">
+            <video autoplay muted loop playsinline>
+                <source src="https://commondatastorage.googleapis.com/gtv-videos-library/sample/ForBiggerBlazes.mp4" type="video/mp4">
+            </video>
+            <div class="hero-video-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <div class="floating-text">✨</div>
+            <h1 class="hero-title">Открой мир аксессуаров</h1>
+            <p class="hero-subtitle">Полный гайд по стилю, моде и персональному имиджу</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary btn-glow" onclick="openModal('galleryModal')">
+                    <i class="fas fa-image"></i> Галерея
+                </button>
+                <button class="btn btn-secondary" onclick="openModal('quizModal')">
+                    <i class="fas fa-question-circle"></i> Найти стиль
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ANIMATED FEATURES -->
+    <section class="features">
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-sparkles"></i></div>
+            <h3>Стильные советы</h3>
+            <p>Изучайте советы от профессионалов по подбору аксессуаров</p>
+        </div>
+        <div class="feature-card" style="animation-delay: 0.2s">
+            <div class="feature-icon"><i class="fas fa-video"></i></div>
+            <h3>Видео уроки</h3>
+            <p>Смотрите подробные видео о том, как сочетать аксессуары</p>
+        </div>
+        <div class="feature-card" style="animation-delay: 0.4s">
+            <div class="feature-icon"><i class="fas fa-music"></i></div>
+            <h3>Атмосфера</h3>
+            <p>Слушайте фоновую музыку во время просмотра</p>
+        </div>
+    </section>
+
+    <!-- GALLERY WITH PARALLAX -->
+    <section class="gallery-section" id="gallery">
+        <div class="section-header">
+            <h2 class="section-title">Галерея аксессуаров</h2>
+            <p class="section-subtitle">Вдохновляющие примеры для вашего стиля</p>
+            <button class="btn btn-primary" onclick="openModal('galleryModal')" style="margin-top: 1rem;">
+                <i class="fas fa-expand"></i> Открыть галерею
+            </button>
+        </div>
+        
+        <div class="gallery-grid" id="galleryGrid">
+            <!-- Будет заполнено JS -->
+        </div>
+    </section>
+
+    <!-- VIDEO SECTION WITH BACKGROUND -->
+    <section class="video-section" id="videos">
+        <div class="video-bg-layer"></div>
+        <div class="section-header">
+            <h2 class="section-title">Видео уроки</h2>
+            <p class="section-subtitle">Изучите как правильно сочетать аксессуары</p>
+            <button class="btn btn-primary" onclick="openModal('videoModal')" style="margin-top: 1rem;">
+                <i class="fas fa-play-circle"></i> Открыть видео
+            </button>
+        </div>
+        
+        <div class="video-container">
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/sEH3pOhj0xs" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+            
+            <div class="video-info">
+                <div class="video-icon"><i class="fas fa-lightbulb"></i></div>
+                <div class="video-details">
+                    <h3>Фоновые видео стили</h3>
+                    <p>Смотрите потрясающие видео о стилях аксессуаров и вдохновляйтесь новыми идеями для вашего гардероба. Профессиональные советы от стилистов.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MUSIC PLAYER WITH SPOTIFY STYLE -->
+    <section class="music-player" id="music">
+        <div class="player-content">
+            <div class="player-icon pulse-animation"><i class="fas fa-headphones"></i></div>
+            <div class="player-info">
+                <h2>Фоновая музыка</h2>
+                <p style="margin-bottom: 1.5rem;">Наслаждайтесь элегантной музыкой, создающей атмосферу</p>
+                <div class="player-controls">
+                    <button id="playBtn" title="Воспроизвести" class="control-btn">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button id="pauseBtn" title="Пауза" class="control-btn" style="display: none;">
+                        <i class="fas fa-pause"></i>
+                    </button>
+                </div>
+                <div class="audio-progress-container">
+                    <span class="time-label">0:00</span>
+                    <div class="audio-progress">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                    <span class="time-label">3:30</span>
+                </div>
+            </div>
+        </div>
+        <audio id="bgAudio">
+            <source src="https://www.youtube.com/watch?v=qwosU7e9mqc" type="audio/mpeg">
+        </audio>
+    </section>
+
+    <!-- ACCESSORIES SECTION -->
+    <section class="accessories-section" id="accessories">
+        <div class="section-header">
+            <h2 class="section-title">Популярные аксессуары</h2>
+            <p class="section-subtitle">Откройте популярные и трендовые аксессуары</p>
+            <button class="btn btn-primary" onclick="openModal('accessoriesModal')" style="margin-top: 1rem;">
+                <i class="fas fa-shopping-cart"></i> Открыть каталог
+            </button>
+        </div>
+        
+        <div class="accessories-grid" id="accessoriesGrid">
+            <!-- Будет заполнено JS -->
+        </div>
+    </section>
+
+    <!-- BRANDS CAROUSEL SECTION -->
+    <section class="brands-section" id="brands">
+        <div class="section-header">
+            <h2 class="section-title">Популярные бренды</h2>
+            <p class="section-subtitle">Откройте лучшие бренды аксессуаров мира</p>
+            <button class="btn btn-primary" onclick="openModal('brandsModal')" style="margin-top: 1rem;">
+                <i class="fas fa-store"></i> Открыть бренды
+            </button>
+        </div>
+        
+        <div class="brands-carousel">
+            <button class="carousel-btn prev" id="prevBrand">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            
+            <div class="brands-grid" id="brandsGrid">
+                <!-- Будет заполнено JS -->
+            </div>
+            
+            <button class="carousel-btn next" id="nextBrand">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- COLLECTIONS SECTION WITH PARALLAX -->
+    <section class="collections-section">
+        <div class="section-header">
+            <h2 class="section-title">Коллекции по сезонам</h2>
+            <p class="section-subtitle">Выбирайте аксессуары для каждого сезона</p>
+        </div>
+        
+        <div class="collections-grid" id="collectionsGrid">
+            <!-- Будет заполнено JS -->
+        </div>
+    </section>
+
+    <!-- TIPS SECTION -->
+    <section class="tips-section">
+        <div class="section-header">
+            <h2 class="section-title">Советы по стилю</h2>
+            <p class="section-subtitle">Полезные рекомендации от профессионалов</p>
+        </div>
+        
+        <div class="tips-grid" id="tipsGrid">
+            <!-- Будет заполнено JS -->
+        </div>
+    </section>
+
+    <!-- QUIZ SECTION -->
+    <section class="quiz-section" id="quiz">
+        <div class="quiz-bg-particles"></div>
+        <div class="section-header">
+            <h2 class="section-title">Найди свой стиль</h2>
+            <p class="section-subtitle">Ответь на вопросы и узнай какой стиль тебе подходит</p>
+        </div>
+        
+        <div class="quiz-container">
+            <div class="quiz-question">Какой стиль одежды тебе нравится?</div>
+            
+            <div class="quiz-options">
+                <label class="quiz-option">
+                    <input type="radio" name="style" value="minimalist">
+                    <span>Минимализм - простота и чистота линий</span>
+                </label>
+                <label class="quiz-option">
+                    <input type="radio" name="style" value="classic">
+                    <span>Классика - вечная элегантность</span>
+                </label>
+                <label class="quiz-option">
+                    <input type="radio" name="style" value="casual">
+                    <span>Casual - комфорт и простота</span>
+                </label>
+                <label class="quiz-option">
+                    <input type="radio" name="style" value="glamor">
+                    <span>Гламур - блеск и роскошь</span>
+                </label>
+            </div>
+            
+            <button class="btn btn-primary quiz-button" onclick="submitQuiz()">
+                <i class="fas fa-check"></i> Получить результат
+            </button>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h3><i class="fas fa-crown"></i> StyleSense</h3>
+                <p>Ваш личный гайд в мире стиля и аксессуаров. Мы помогаем вам найти свой уникальный образ.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h3>Быстрые ссылки</h3>
+                <a href="#gallery">Галерея</a>
+                <a href="#videos">Видео</a>
+                <a href="#accessories">Аксессуары</a>
+                <a href="#brands">Бренды</a>
+                <a href="#quiz">Тест на стиль</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Информация</h3>
+                <a href="shop.html">Магазин</a>
+                <a href="#">О проекте</a>
+                <a href="#">Условия использования</a>
+                <a href="#">Политика конфиденциальности</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Подписка</h3>
+                <p>Получайте советы и новости о стиле</p>
+                <form onsubmit="subscribeNewsletter(event)">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <input type="email" placeholder="Ваш email" required>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 StyleSense — Искусство аксессуаров. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- LOGIN MODAL -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('loginModal')">×</button>
+            <h2 style="margin-bottom: 1.5rem;">Вход в аккаунт</h2>
+            
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <input type="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-sign-in-alt"></i> Войти
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- GALLERY MODAL -->
+    <div class="modal" id="galleryModal">
+        <div class="modal-content modal-large">
+            <button class="close-btn" onclick="closeModal('galleryModal')">×</button>
+            <h2 style="margin-bottom: 1.5rem; color: var(--primary);"><i class="fas fa-image"></i> Галерея аксессуаров</h2>
+            <div class="modal-gallery-grid" id="modalGalleryGrid">
+                <!-- Заполнится JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- VIDEO MODAL -->
+    <div class="modal" id="videoModal">
+        <div class="modal-content modal-large">
+            <button class="close-btn" onclick="closeModal('videoModal')">×</button>
+            <h2 style="margin-bottom: 1.5rem; color: var(--primary);"><i class="fas fa-video"></i> Видео уроки</h2>
+            <div class="modal-video-content">
+                <div class="video-wrapper" style="margin-bottom: 2rem;">
+                    <iframe src="https://www.youtube.com/embed/sEH3pOhj0xs" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+                <div class="modal-text-content">
+                    <h3>Как правильно подбирать аксессуары?</h3>
+                    <p>Видео уроки от профессиональных стилистов помогут вам разобраться со всеми нюансами подбора аксессуаров к различным нарядам. Научитесь комбинировать элементы, создавать гармоничные образы и выражать свою индивидуальность через аксессуары.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MUSIC MODAL -->
+    <div class="modal" id="musicModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('musicModal')">×</button>
+            <h2 style="margin-bottom: 1.5rem; color: var(--primary);"><i class="fas fa-music"></i> Музыкальная атмосфера</h2>
+            <div class="modal-music-content">
+                <div class="player-icon-large"><i class="fas fa-headphones"></i></div>
+                <p style="margin-bottom: 1.5rem; text-align: center;">Наслаждайтесь элегантной фоновой музыкой, которая создает идеальную атмосферу для просмотра нашего сайта.</p>
+                <div class="player-controls-large">
+                    <button id="playBtnModal" class="control-btn-large" onclick="playMusic()">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button id="pauseBtnModal" class="control-btn-large" onclick="pauseMusic()" style="display: none;">
+                        <i class="fas fa-pause"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ACCESSORIES MODAL -->
+    <div class="modal" id="accessoriesModal">
+        <div class="modal-content modal-large">
+            <button class="close-btn" onclick="closeModal('accessoriesModal')">×</button>
+            <h2 style="margin-bottom: 1.5rem; color: var(--primary);"><i class="fas fa-shopping-bag"></i> Популярные аксессуары</h2>
+            <div class="modal-accessories-grid" id="modalAccessoriesGrid">
+                <!-- Заполнится JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- BRANDS MODAL -->
+    <div class="modal" id="brandsModal">
+        <div class="modal-content modal-large">
+            <button class="close-btn" onclick="closeModal('brandsModal')">×</button>
+            <h2 style="margin-bottom: 1.5rem; color: var(--primary);"><i class="fas fa-crown"></i> Популярные бренды</h2>
+            <div class="modal-brands-grid" id="modalBrandsGrid">
+                <!-- Заполнится JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- QUIZ MODAL -->
+    <div class="modal" id="quizModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('quizModal')">×</button>
+            <h2 style="margin-bottom: 1.5rem; color: var(--primary);"><i class="fas fa-question-circle"></i> Найди свой стиль</h2>
+            <div class="quiz-container" style="box-shadow: none; padding: 0;">
+                <div class="quiz-question">Какой стиль одежды тебе нравится?</div>
+                
+                <div class="quiz-options">
+                    <label class="quiz-option">
+                        <input type="radio" name="styleModal" value="minimalist">
+                        <span>Минимализм - простота и чистота линий</span>
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="styleModal" value="classic">
+                        <span>Классика - вечная элегантность</span>
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="styleModal" value="casual">
+                        <span>Casual - комфорт и простота</span>
+                    </label>
+                    <label class="quiz-option">
+                        <input type="radio" name="styleModal" value="glamor">
+                        <span>Гламур - блеск и роскошь</span>
+                    </label>
+                </div>
+                
+                <button class="btn btn-primary quiz-button" onclick="submitQuizModal()">
+                    <i class="fas fa-check"></i> Получить результат
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="style.js"></script>
+</body>
+</html>

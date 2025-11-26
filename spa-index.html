@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StyleSense Pro - SPA Application</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Главный CSS файл -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ============ НАВИГАЦИЯ ============ -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- Логотип -->
+            <div class="logo">
+                <i class="fas fa-crown"></i>
+                <span>StyleSense</span>
+            </div>
+            
+            <!-- Меню навигации -->
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="/home" class="nav-link active" data-route="home">
+                    <i class="fas fa-home"></i> Главная
+                </a></li>
+                <li><a href="/video" class="nav-link" data-route="video">
+                    <i class="fas fa-video"></i> Видео
+                </a></li>
+                <li><a href="/music" class="nav-link" data-route="music">
+                    <i class="fas fa-music"></i> Музыка
+                </a></li>
+                <li><a href="/gallery" class="nav-link" data-route="gallery">
+                    <i class="fas fa-image"></i> Галерея
+                </a></li>
+                <li><a href="/contact" class="nav-link" data-route="contact">
+                    <i class="fas fa-envelope"></i> Контакты
+                </a></li>
+            </ul>
+            
+            <!-- Гамбургер меню для мобильных -->
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============ ОСНОВНОЙ КОНТЕНТ ============ -->
+    <!-- Здесь будет рендериться контент разных страниц -->
+    <main id="app" class="app-container">
+        <!-- Контент будет загружаться сюда через JavaScript -->
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 StyleSense Pro. Все права защищены.</p>
+            <div class="social-links">
+                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============ JavaScript (обязательно в конце) ============ -->
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <!-- META TAGS для оптимизации -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Премиум сайт с видео и музыкой - StyleSense Pro">
+    <title>StyleSense Pro — Видео и музыка</title>
+    
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FONT AWESOME ICONS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- ЛОКАЛЬНЫЙ CSS -->
+    <link rel="stylesheet" href="complete-style.css">
+</head>
+<body>
+    <!-- ===================== НАВИГАЦИЯ ===================== -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                <i class="fas fa-crown"></i>
+                <span>StyleSense</span>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Главная</a></li>
+                <li><a href="#video" class="nav-link">Видео</a></li>
+                <li><a href="#music" class="nav-link">Музыка</a></li>
+                <li><a href="#gallery" class="nav-link">Галерея</a></li>
+                <li><a href="#contact" class="nav-link">Контакты</a></li>
+            </ul>
+            
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===================== HERO SECTION ===================== -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">StyleSense Pro</h1>
+            <p class="hero-subtitle">Видео контент и музыка для вдохновения</p>
+            <button class="btn btn-primary" onclick="scrollTo('video')">
+                <i class="fas fa-play"></i> Смотреть видео
+            </button>
+        </div>
+    </section>
+
+    <!-- ===================== VIDEO SECTION ===================== -->
+    <section id="video" class="section">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-video"></i> Видео контент
+            </h2>
+            <p class="section-subtitle">Смотрите качественный видеоконтент на YouTube</p>
+            
+            <div class="video-wrapper">
+                <!-- YOUTUBE IFRAME с правильными атрибутами -->
+                <iframe 
+                    width="100%" 
+                    height="600" 
+                    src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                    title="Видео плеер"
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="video-info">
+                <h3>Почему видеоконтент так важен?</h3>
+                <p>Видео — это самый эффективный способ донести информацию до аудитории. Благодаря визуальности и звуку, видеоконтент лучше запоминается и вызывает сильнее эмоции, чем текстовая информация.</p>
+                <ul class="features-list">
+                    <li><i class="fas fa-check-circle"></i> Высокое качество контента</li>
+                    <li><i class="fas fa-check-circle"></i> Легкий для восприятия формат</li>
+                    <li><i class="fas fa-check-circle"></i> Оптимизировано для всех устройств</li>
+                    <li><i class="fas fa-check-circle"></i> Быстрая загрузка благодаря YouTube</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== MUSIC SECTION ===================== -->
+    <section id="music" class="section section-dark">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-music"></i> Аудиоплеер
+            </h2>
+            <p class="section-subtitle">Слушайте качественную музыку</p>
+
+            <div class="audio-player-container">
+                <!-- АУДИОПЛЕЕР С УПРАВЛЕНИЕМ -->
+                <div class="audio-player">
+                    <!-- Визуальное отображение проигрывания -->
+                    <div class="player-visualizer">
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                    </div>
+
+                    <!-- Основная информация о треке -->
+                    <div class="player-info">
+                        <div class="track-title">Красивая музыка для работы</div>
+                        <div class="track-artist">StyleSense Music Collection</div>
+                    </div>
+
+                    <!-- Элемент Audio (невидимый для пользователя) -->
+                    <audio id="audioPlayer" preload="metadata">
+                        <!-- ВАЖНО: Замени путь на свой mp3 файл -->
+                        <source src="assets/music.mp3" type="audio/mpeg">
+                        <!-- Fallback для старых браузеров -->
+                        Твой браузер не поддерживает audio элемент.
+                    </audio>
+
+                    <!-- Контролы плеера -->
+                    <div class="player-controls">
+                        <!-- КНОПКА PLAY/PAUSE -->
+                        <button id="playBtn" class="control-btn play-btn" title="Воспроизвести">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        
+                        <button id="pauseBtn" class="control-btn pause-btn" title="Пауза" style="display: none;">
+                            <i class="fas fa-pause"></i>
+                        </button>
+
+                        <!-- PROGRESS BAR (полоса прогресса) -->
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                            <span class="time-display">
+                                <span id="currentTime">0:00</span> / <span id="duration">0:00</span>
+                            </span>
+                        </div>
+
+                        <!-- VOLUME CONTROL (громкость) -->
+                        <div class="volume-control">
+                            <i class="fas fa-volume-down"></i>
+                            <input type="range" id="volumeSlider" min="0" max="100" value="70" class="volume-slider">
+                            <i class="fas fa-volume-up"></i>
+                        </div>
+
+                        <!-- КНОПКА СКАЧИВАНИЯ -->
+                        <button id="downloadBtn" class="control-btn" title="Скачать">
+                            <i class="fas fa-download"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ИНФОРМАЦИЯ ВНИЗУ -->
+                <div class="player-footer">
+                    <p><i class="fas fa-info-circle"></i> Убедитесь, что файл <strong>music.mp3</strong> находится в папке <strong>/assets</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== GALLERY SECTION ===================== -->
+    <section id="gallery" class="section">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-image"></i> Галерея
+            </h2>
+            <p class="section-subtitle">Красивые изображения вдохновения</p>
+
+            <div class="gallery-grid">
+                <!-- ГАЛЕРЕЯ ИЗОБРАЖЕНИЙ -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=400&q=80" alt="Музыка">
+                    <div class="gallery-overlay">
+                        <h3>Музыка</h3>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?auto=format&fit=crop&w=400&q=80" alt="Видео">
+                    <div class="gallery-overlay">
+                        <h3>Видео контент</h3>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=400&q=80" alt="Творчество">
+                    <div class="gallery-overlay">
+                        <h3>Творчество</h3>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=400&q=80" alt="Стиль">
+                    <div class="gallery-overlay">
+                        <h3>Стиль</h3>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1511379938547-c1f69b13d835?auto=format&fit=crop&w=400&q=80" alt="Дизайн">
+                    <div class="gallery-overlay">
+                        <h3>Дизайн</h3>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1487215078519-e21cc028cb29?auto=format&fit=crop&w=400&q=80" alt="Мода">
+                    <div class="gallery-overlay">
+                        <h3>Мода</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== CONTACT SECTION ===================== -->
+    <section id="contact" class="section section-dark">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-envelope"></i> Контакты
+            </h2>
+            <p class="section-subtitle">Свяжитесь с нами</p>
+
+            <div class="contact-grid">
+                <!-- КОНТАКТНЫЕ КАРТОЧКИ -->
+                <div class="contact-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Адрес</h3>
+                    <p>Москва, ул. Премиум, д. 123</p>
+                </div>
+
+                <div class="contact-card">
+                    <i class="fas fa-phone"></i>
+                    <h3>Телефон</h3>
+                    <p>+7 (800) 123-45-67</p>
+                </div>
+
+                <div class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email</h3>
+                    <p>info@stylesense.ru</p>
+                </div>
+
+                <div class="contact-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Часы работы</h3>
+                    <p>Пн-Вс: 09:00 - 21:00</p>
+                </div>
+            </div>
+
+            <!-- ФОРМА ОБРАТНОЙ СВЯЗИ -->
+            <form class="contact-form" id="contactForm">
+                <div class="form-group">
+                    <label for="name">Имя</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Сообщение</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-paper-plane"></i> Отправить
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 StyleSense Pro. Все права защищены.</p>
+            <div class="social-links">
+                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ЛОКАЛЬНЫЙ JavaScript -->
+    <script src="complete-script.js"></script>
+</body>
+</html>
